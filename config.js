@@ -86,10 +86,9 @@ window.WEDDING = {
   ],
   coverImage: "images/cover.jpg",
   // 첫 화면 슬라이드 사진 (순서대로, 좌우 버튼·스와이프로 넘김)
+  // 여러 장 넣으면 좌우로 넘기는 슬라이드가 됩니다 (예: "images/cover2.jpg", "images/cover3.jpg")
   coverImages: [
     "images/cover.jpg",
-    "images/cover2.jpg",
-    "images/cover3.jpg",
   ],
 
   accounts: {
