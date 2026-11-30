@@ -12,7 +12,33 @@
   const timeStr = `${h < 12 ? "오전" : h === 12 ? "낮" : "오후"} ${h > 12 ? h - 12 : h}시${m ? ` ${m}분` : ""}`;
 
   // 커버
-  $("coverImg").src = W.coverImage;
+  // 커버 슬라이드
+  const covers = W.coverImages && W.coverImages.length ? W.coverImages : [W.coverImage];
+  const track = $("coverTrack"), dots = $("coverDots");
+  covers.forEach((src, i) => {
+    const img = document.createElement("img");
+    img.src = src; img.alt = `신랑 신부 사진 ${i + 1}`;
+    if (i > 0) img.loading = "lazy";
+    track.appendChild(img);
+    dots.appendChild(document.createElement("span"));
+  });
+  let ci = 0;
+  const goCover = (i) => {
+    ci = (i + covers.length) % covers.length;
+    track.style.transform = `translateX(-${ci * 100}%)`;
+    [...dots.children].forEach((d, k) => d.classList.toggle("on", k === ci));
+  };
+  goCover(0);
+  if (covers.length < 2) { $("coverPrev").remove(); $("coverNext").remove(); dots.remove(); }
+  $("coverPrev").onclick = () => goCover(ci - 1);
+  $("coverNext").onclick = () => goCover(ci + 1);
+  let cx = null;
+  track.parentElement.addEventListener("touchstart", (e) => (cx = e.touches[0].clientX), { passive: true });
+  track.parentElement.addEventListener("touchend", (e) => {
+    if (cx === null) return;
+    const dx = e.changedTouches[0].clientX - cx; cx = null;
+    if (Math.abs(dx) > 40) goCover(ci + (dx < 0 ? 1 : -1));
+  });
   $("groomName").textContent = W.groom.name;
   $("brideName").textContent = W.bride.name;
   const pad = (n) => String(n).padStart(2, "0");

@@ -85,6 +85,12 @@ window.WEDDING = {
     "images/gallery/42.jpg",
   ],
   coverImage: "images/cover.jpg",
+  // 첫 화면 슬라이드 사진 (순서대로, 좌우 버튼·스와이프로 넘김)
+  coverImages: [
+    "images/cover.jpg",
+    "images/cover2.jpg",
+    "images/cover3.jpg",
+  ],
 
   accounts: {
     groom: [

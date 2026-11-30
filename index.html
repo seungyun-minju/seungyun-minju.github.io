@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Gowun+Batang&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
-  <link rel="stylesheet" href="style.css?v=2026113015042" />
+  <link rel="stylesheet" href="style.css?v=202611301533" />
 </head>
 <body>
   <main class="card">
@@ -25,7 +25,12 @@
         <p class="eyebrow">THE WEDDING OF</p>
         <h1 id="coverEn"></h1>
       </div>
-      <img id="coverImg" alt="신랑 신부 사진" />
+      <div class="cover-slider" aria-roledescription="carousel" aria-label="신랑 신부 사진">
+        <div id="coverTrack" class="cover-track"></div>
+        <button id="coverPrev" class="cs-btn prev" aria-label="이전 사진">‹</button>
+        <button id="coverNext" class="cs-btn next" aria-label="다음 사진">›</button>
+        <div id="coverDots" class="cs-dots"></div>
+      </div>
       <div class="cover-bottom">
         <p class="cover-names"><span id="groomName"></span><span class="amp">&amp;</span><span id="brideName"></span></p>
         <p id="coverDate" class="cover-date"></p>
@@ -111,8 +116,8 @@
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
   <script charset="UTF-8" class="daum_roughmap_loader_script" src="https://t1.kakaocdn.net/kakaomapweb/roughmap/loader/prod/roughmapLoader.js"></script>
-  <script src="config.js?v=2026113015042"></script>
+  <script src="config.js?v=202611301533"></script>
   <script src="https://t1.kakaocdn.net/kakao_js_sdk/2.7.2/kakao.min.js" crossorigin="anonymous"></script>
-  <script src="main.js?v=2026113015042"></script>
+  <script src="main.js?v=202611301533"></script>
 </body>
 </html>

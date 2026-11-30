@@ -59,7 +59,21 @@ h2 {
   letter-spacing: -0.01em;
   margin-top: 12px;
 }
-.cover img { display: block; width: 100%; aspect-ratio: 3 / 4.2; object-fit: cover; object-position: center 40%; }
+.cover-slider { position: relative; overflow: hidden; aspect-ratio: 3 / 4.2; max-width: 100%; background: var(--line); touch-action: pan-y; }
+.cover-track { display: flex; height: 100%; transition: transform .45s ease; }
+.cover-track img { flex: 0 0 100%; width: 100%; height: 100%; object-fit: cover; object-position: center 40%; display: block; }
+.cs-btn {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  width: 40px; height: 40px; border: 0; border-radius: 50%;
+  background: rgba(255, 255, 255, 0.75); color: #333; font-size: 24px; line-height: 1;
+  display: flex; align-items: center; justify-content: center; padding-bottom: 3px;
+}
+.cs-btn.prev { left: 12px; }
+.cs-btn.next { right: 12px; }
+.cs-dots { position: absolute; left: 0; right: 0; bottom: 14px; display: flex; justify-content: center; gap: 7px; }
+.cs-dots span { width: 6px; height: 6px; border-radius: 50%; background: rgba(255, 255, 255, 0.55); transition: background .3s; }
+.cs-dots span.on { background: #fff; }
+@media (prefers-reduced-motion: reduce) { .cover-track { transition: none; } }
 .cover-bottom { padding: 32px 24px 64px; text-align: center; }
 .cover-names { font: 400 21px/1.6 var(--serif-ko); letter-spacing: 0.18em; }
 .cover-names .amp { font: italic 18px var(--serif-en); margin: 0 10px; color: var(--muted); letter-spacing: 0; }
