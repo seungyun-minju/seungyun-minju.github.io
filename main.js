@@ -26,9 +26,14 @@
   const goCover = (i) => {
     ci = (i + covers.length) % covers.length;
     track.style.transform = `translateX(-${ci * 100}%)`;
+    [...track.children].forEach((im, k) => im.classList.toggle("active", k === ci));
     [...dots.children].forEach((d, k) => d.classList.toggle("on", k === ci));
   };
   goCover(0);
+  // 첫 사진도 확대→제자리 효과가 보이도록 한 프레임 뒤에 active
+  const firstCover = track.children[0];
+  firstCover.classList.remove("active");
+  requestAnimationFrame(() => requestAnimationFrame(() => firstCover.classList.add("active")));
   if (covers.length < 2) { $("coverPrev").remove(); $("coverNext").remove(); dots.remove(); }
   $("coverPrev").onclick = () => goCover(ci - 1);
   $("coverNext").onclick = () => goCover(ci + 1);
@@ -83,7 +88,9 @@
     W.gallery.slice(shown, shown + STEP).forEach((src, k) => {
       const i = shown + k;
       const img = document.createElement("img");
+      img.onload = () => img.classList.add("loaded");
       img.src = thumb(src); img.loading = "lazy"; img.alt = `사진 ${i + 1}`;
+      if (img.complete) img.classList.add("loaded");
       img.onclick = () => openLb(i);
       $("gallery").appendChild(img);
     });
@@ -180,7 +187,27 @@
     };
   }
 
-  // 스크롤 등장 효과
-  const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && e.target.classList.add("in")), { threshold: 0.15 });
+  // 스크롤 등장 효과: 섹션 안 요소에 순번을 매겨 차례로 등장
+  document.querySelectorAll(".fade").forEach((sec) => [...sec.children].forEach((c, i) => c.style.setProperty("--i", i)));
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let counted = false;
+  const countUp = () => {
+    if (counted || diff <= 0 || reduce) return;
+    counted = true;
+    const el = $("ddayNum"), t0 = performance.now(), dur = 1400;
+    const step = (t) => {
+      const p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+      el.textContent = `D-${Math.round(diff * e)}`;
+      if (p < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  };
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add("in");
+    if (e.target.contains($("ddayNum"))) countUp();
+    io.unobserve(e.target);
+  }), { threshold: 0.15 });
   document.querySelectorAll(".fade").forEach((el) => io.observe(el));
+  window.__inviteReady = true;
 })();
