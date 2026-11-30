@@ -34,9 +34,12 @@
   const firstCover = track.children[0];
   firstCover.classList.remove("active");
   requestAnimationFrame(() => requestAnimationFrame(() => firstCover.classList.add("active")));
-  if (covers.length < 2) { $("coverPrev").remove(); $("coverNext").remove(); dots.remove(); }
-  $("coverPrev").onclick = () => goCover(ci - 1);
-  $("coverNext").onclick = () => goCover(ci + 1);
+  if (covers.length < 2) {
+    $("coverPrev").remove(); $("coverNext").remove(); dots.remove();
+  } else {
+    $("coverPrev").onclick = () => goCover(ci - 1);
+    $("coverNext").onclick = () => goCover(ci + 1);
+  }
   let cx = null;
   track.parentElement.addEventListener("touchstart", (e) => (cx = e.touches[0].clientX), { passive: true });
   track.parentElement.addEventListener("touchend", (e) => {
