@@ -2,8 +2,8 @@
 //  청첩장 내용은 이 파일만 고치면 됩니다.
 // ============================================================
 window.WEDDING = {
-  groom: { name: "이승윤", father: "이상호", mother: "현순희", order: "장남" },
-  bride: { name: "김민주", father: "김준호", mother: "심재인", order: "장녀" },
+  groom: { name: "이승윤", father: "이상호", mother: "현순희", order: "아들" },
+  bride: { name: "김민주", father: "김준호", mother: "심재인", order: "딸" },
 
   // 커버 영문 제목
   coverTitle: "Seungyun & Minju",
