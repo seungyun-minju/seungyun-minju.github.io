@@ -1,13 +1,11 @@
 /* 흰 바탕 · 무채색 · 넓은 여백. 영문 소제목 + 한글 제목 */
 :root {
   --paper: #ffffff;
-  --wash: #fbf4f5;      /* 아주 연한 로즈 (번갈아 깔리는 섹션 배경) */
-  --ink: #262626;
-  --muted: #6e6e6e;
-  --line: #eedfe2;
-  --frame: #f4ecee;     /* 화면 바깥 배경 */
-  --accent: #c0566e;    /* 강조색: 로즈 (여기만 바꾸면 전체 강조색이 바뀜) */
-  --accent-deep: #9e3f56;
+  --wash: #f6f6f5;
+  --ink: #222222;
+  --muted: #777777;
+  --line: #e4e4e2;
+  --frame: #ececea;
   --serif-en: "Cormorant Garamond", Georgia, "Times New Roman", serif;
   --serif-ko: "Gowun Batang", "Batang", serif;
   --sans: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
@@ -224,41 +222,5 @@ footer p { font-size: 12px; color: var(--muted); margin-top: 10px; }
   .anim .fade.in .calendar .today span::after { animation: none; }
 }
 .share { margin-top: 28px; }
-
-/* ── 피드백 반영: 강조색 · 굵은 글씨 · 글씨색 구분 ── */
-.eyebrow { color: var(--accent); font-weight: 600; }
-h2 { font-weight: 700; color: var(--ink); }
-.vline { background: var(--accent); opacity: .5; }
-
-.cover-top .eyebrow { color: var(--accent); }
-.cover-top h1 { color: var(--accent-deep); }
-.cover-names { font-weight: 700; color: var(--ink); }
-.cover-names .amp { color: var(--accent); }
-.cover-date { font-weight: 700; color: var(--ink); }
-.cover-venue { font-weight: 500; color: var(--accent-deep); }
-
-.parents b { font-weight: 700; color: var(--ink); }
-.parents small { color: var(--muted); }
-
-.date-big { color: var(--accent-deep); font-weight: 500; }
-.date-sub { color: var(--ink); font-weight: 500; }
-.calendar .today span { background: var(--accent); font-weight: 700; }
-.calendar .today span::after { border-color: var(--accent); }
-.calendar .sun { color: var(--accent); }
-.countdown .num { color: var(--accent); font-weight: 500; }
-.countdown p { color: var(--ink); }
-.countdown p b, .transport b { color: var(--accent-deep); font-weight: 700; }
-
-.venue-name { font-weight: 700; }
-.venue-addr { color: var(--ink); }
-.map-links a { border-color: var(--line); color: var(--ink); font-weight: 500; }
-.transport dt { color: var(--accent); font-weight: 700; font-size: 14px; }
-.transport dd { color: #444; }
-
-.accounts summary { font-weight: 500; }
-.accounts summary::after { color: var(--accent); }
-.acc-row button { border-color: var(--accent); color: var(--accent-deep); }
-.btn { background: var(--accent); border-color: var(--accent); }
-.btn.ghost { background: #fff; color: var(--accent-deep); border-color: var(--accent); }
-.btn.kakao { background: #fee500; border-color: #fee500; color: #191919; }
-.footer-mark { color: var(--accent-deep); }
+/* 교통 안내·D-day의 핵심어: 검은색 굵은 글씨 */
+.transport b, .countdown p b { font-weight: 700; color: var(--ink); }
