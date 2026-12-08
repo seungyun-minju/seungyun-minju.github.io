@@ -85,11 +85,12 @@ window.WEDDING = {
     "images/gallery/41.jpg",
     "images/gallery/42.jpg",
   ],
-  coverImage: "images/cover.jpg",
+  coverImage: "images/cover.jpg?v=20261208",
   // 첫 화면 슬라이드 사진 (순서대로, 좌우 버튼·스와이프로 넘김)
   // 여러 장 넣으면 좌우로 넘기는 슬라이드가 됩니다 (예: "images/cover2.jpg", "images/cover3.jpg")
+  // 사진을 바꾸면 ?v= 뒤 숫자도 바꿔야 휴대폰에 옛 사진이 남지 않습니다
   coverImages: [
-    "images/cover.jpg",
+    "images/cover.jpg?v=20261208",
   ],
 
   accounts: {
