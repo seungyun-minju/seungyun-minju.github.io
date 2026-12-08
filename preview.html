@@ -18,12 +18,12 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
   <link rel="stylesheet" href="style.css?v=202612081425" />
   <meta name="robots" content="noindex" />
-  <!-- 임시 시안: 모든 글씨를 고운바탕으로 -->
+  <!-- 임시 시안: 지정한 부분만 고운바탕으로 -->
   <style>
-    :root { --serif-en: "Gowun Batang", serif; --sans: "Gowun Batang", serif; }
-    body { font-weight: 400; }
-    /* 고운바탕에는 기울임꼴이 없어 억지로 기울지 않게 바로 세움 */
-    .cover-top h1, .cover-names .amp, .countdown .num, .footer-mark { font-style: normal; }
+    .cover-date, .cover-venue,
+    .greeting, .parents p, .parents small, .parents b,
+    .date-sub { font-family: "Gowun Batang", serif; }
+    .greeting { font-weight: 400; }
   </style>
   <!-- 애니메이션 켜기. main.js가 4초 안에 안 돌면 애니메이션을 끄고 내용을 그냥 보여줌 -->
   <script>
