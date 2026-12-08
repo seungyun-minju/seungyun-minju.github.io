@@ -183,14 +183,8 @@
       buttons: [{ title: "청첩장 보기", link: { mobileWebUrl: shareUrl, webUrl: shareUrl } }],
     });
   } else {
-    // 키가 없을 때: 휴대폰 공유창(카카오톡 선택), 안 되면 링크 복사
-    $("kakaoBtn").onclick = async () => {
-      if (navigator.share) {
-        try { await navigator.share({ title: shareTitle, url: shareUrl }); return; }
-        catch (e) { if (e.name === "AbortError") return; }
-      }
-      copy(shareUrl, "링크를 복사했어요. 카카오톡 대화방에 붙여넣어 주세요");
-    };
+    // 키가 없으면 카카오 버튼은 빼고 '링크 복사'만 둔다
+    $("kakaoBtn").remove();
   }
 
   // 스크롤 등장 효과: 섹션 안 요소에 순번을 매겨 차례로 등장
