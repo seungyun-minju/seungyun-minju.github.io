@@ -156,8 +156,11 @@
     row.querySelector("button").onclick = () => copy(`${a.bank} ${a.number}`, "계좌번호가 복사되었습니다");
     el.appendChild(row);
   });
+  if (W.showAccounts === false) $("accountSection").remove();
+  else {
   renderAcc(W.accounts.groom, $("accGroom"));
   renderAcc(W.accounts.bride, $("accBride"));
+  }
 
   // RSVP
   if (W.rsvpUrl) $("rsvpBtn").href = W.rsvpUrl; else $("rsvpSection").remove();

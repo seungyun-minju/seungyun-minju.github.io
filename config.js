@@ -93,6 +93,8 @@ window.WEDDING = {
     "images/cover.jpg?v=20261208",
   ],
 
+  // 계좌번호 섹션 보이기 (false면 '마음 전하기' 섹션 전체가 숨겨집니다)
+  showAccounts: false,
   accounts: {
     groom: [
       { who: "신랑", bank: "OO은행", number: "000-0000-0000", holder: "이승윤" },
