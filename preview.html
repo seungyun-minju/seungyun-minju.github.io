@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>승윤 ♥ 민주 결혼합니다 | 2027.04.17</title>
+
+  <!-- 카카오톡·문자 링크 미리보기 -->
+  <meta property="og:title" content="승윤 ♥ 민주 결혼합니다 | 2027.04.17" />
+  <meta property="og:description" content="2027년 4월 17일 토요일 오후 3시 30분, 더채플앳논현 라메르홀" />
+  <meta property="og:image" content="https://seungyun-minju.github.io/images/og-cover.jpg?v=20261208" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:type" content="website" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
+  <link rel="stylesheet" href="style.css?v=202612081425" />
+  <meta name="robots" content="noindex" />
+  <!-- 임시 시안: 모든 글씨를 고운바탕으로 -->
+  <style>
+    :root { --serif-en: "Gowun Batang", serif; --sans: "Gowun Batang", serif; }
+    body { font-weight: 400; }
+    /* 고운바탕에는 기울임꼴이 없어 억지로 기울지 않게 바로 세움 */
+    .cover-top h1, .cover-names .amp, .countdown .num, .footer-mark { font-style: normal; }
+  </style>
+  <!-- 애니메이션 켜기. main.js가 4초 안에 안 돌면 애니메이션을 끄고 내용을 그냥 보여줌 -->
+  <script>
+    document.documentElement.classList.add("anim");
+    setTimeout(function () { if (!window.__inviteReady) document.documentElement.classList.remove("anim"); }, 4000);
+  </script>
+</head>
+<body>
+  <main class="card">
+    <section class="cover">
+      <div class="cover-top">
+        <p class="eyebrow">THE WEDDING OF</p>
+        <h1 id="coverEn"></h1>
+      </div>
+      <div class="cover-slider" aria-roledescription="carousel" aria-label="신랑 신부 사진">
+        <div id="coverTrack" class="cover-track"></div>
+        <button id="coverPrev" class="cs-btn prev" aria-label="이전 사진">‹</button>
+        <button id="coverNext" class="cs-btn next" aria-label="다음 사진">›</button>
+        <div id="coverDots" class="cs-dots"></div>
+      </div>
+      <div class="cover-bottom">
+        <p class="cover-names"><span id="groomName"></span><span class="amp">&amp;</span><span id="brideName"></span></p>
+        <p id="coverDate" class="cover-date"></p>
+        <p id="coverVenue" class="cover-venue"></p>
+      </div>
+    </section>
+
+    <section class="fade">
+      <p class="eyebrow">INVITATION</p>
+      <h2>소중한 분들을 초대합니다</h2>
+      <p id="greeting" class="greeting"></p>
+      <div class="vline"></div>
+      <div class="parents">
+        <p id="groomParents"></p>
+        <p id="brideParents"></p>
+      </div>
+    </section>
+
+    <section class="wash fade">
+      <p class="eyebrow">SAVE THE DATE</p>
+      <p id="dateBig" class="date-big"></p>
+      <p id="dateSub" class="date-sub"></p>
+      <div id="calendar" class="calendar"></div>
+      <div class="countdown">
+        <p id="ddayNum" class="num"></p>
+        <p id="ddayText"></p>
+      </div>
+    </section>
+
+    <section class="fade">
+      <p class="eyebrow">GALLERY</p>
+      <h2>우리의 순간</h2>
+      <div id="gallery" class="gallery"></div>
+      <button id="galleryMore" class="btn ghost more">더보기 +</button>
+    </section>
+
+    <section class="wash fade">
+      <p class="eyebrow">LOCATION</p>
+      <h2>오시는 길</h2>
+      <p id="venueName" class="venue-name"></p>
+      <p id="venueAddr" class="venue-addr"></p>
+      <p class="venue-tel"><a id="venueTel"></a></p>
+      <div id="map" class="map" role="img" aria-label="예식장 위치 지도"></div>
+      <div class="map-links">
+        <a id="naverMap" target="_blank" rel="noopener">네이버 지도</a>
+        <a id="kakaoMap" target="_blank" rel="noopener">카카오맵</a>
+        <a id="tmap" target="_blank" rel="noopener">티맵</a>
+      </div>
+      <dl id="transport" class="transport"></dl>
+    </section>
+
+    <section id="accountSection" class="fade">
+      <p class="eyebrow">WITH THANKS</p>
+      <h2>마음 전하기</h2>
+      <p class="desc">멀리서도 보내주시는 따뜻한 축하에<br />진심으로 고마운 마음을 전합니다.</p>
+      <details class="accounts"><summary>신랑측 계좌번호</summary><div id="accGroom"></div></details>
+      <details class="accounts"><summary>신부측 계좌번호</summary><div id="accBride"></div></details>
+    </section>
+
+    <section id="rsvpSection" class="wash fade">
+      <p class="eyebrow">RSVP</p>
+      <h2>참석 여부 전달</h2>
+      <p class="desc">준비에 참고할 수 있도록 알려주시면 감사하겠습니다.</p>
+      <a id="rsvpBtn" class="btn" target="_blank" rel="noopener">참석 의사 전달하기</a>
+    </section>
+
+    <footer>
+      <p class="footer-mark">Thank you</p>
+      <p>저희의 새로운 시작을 함께해 주셔서 감사합니다.</p>
+      <div class="share">
+        <button id="kakaoBtn" class="btn kakao">카카오톡으로 청첩장 전하기</button>
+        <button id="copyBtn" class="btn">청첩장 링크 복사하기</button>
+      </div>
+    </footer>
+  </main>
+
+  <div id="lightbox" class="lightbox" hidden>
+    <button id="lbClose" class="lb-close" aria-label="닫기">×</button>
+    <img alt="" />
+    <div class="lb-nav"><button id="lbPrev" aria-label="이전">‹</button><span id="lbCount"></span><button id="lbNext" aria-label="다음">›</button></div>
+  </div>
+  <div id="toast" class="toast"></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+  <script charset="UTF-8" class="daum_roughmap_loader_script" src="https://t1.kakaocdn.net/kakaomapweb/roughmap/loader/prod/roughmapLoader.js"></script>
+  <script src="config.js?v=202612081425"></script>
+  <script src="https://t1.kakaocdn.net/kakao_js_sdk/2.7.2/kakao.min.js" crossorigin="anonymous"></script>
+  <script src="main.js?v=202612081425"></script>
+</body>
+</html>
