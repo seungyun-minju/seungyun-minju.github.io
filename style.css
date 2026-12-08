@@ -221,3 +221,33 @@ footer p { font-size: 12px; color: var(--muted); margin-top: 10px; }
 .share { margin-top: 28px; }
 /* 교통 안내·D-day의 핵심어: 검은색 굵은 글씨 */
 .transport b, .countdown p b { font-weight: 700; color: var(--ink); }
+
+/* ── 포인트 색: 네이비 (강조 글자·하트·버튼에만. 바꾸려면 아래 두 값만 고치면 됨) ── */
+:root { --accent: #34466a; --accent-soft: #d3d9e4; }
+/* 영문 소제목, 커버 &, 세로선 */
+.eyebrow { color: var(--accent); }
+.cover-names .amp { color: var(--accent); }
+.vline { background: var(--accent); opacity: .6; }
+
+/* 날짜·D-day */
+.cover-date,
+.date-big,
+.date-sub,
+.countdown .num,
+.countdown p b { color: var(--accent); }
+.countdown { border-top-color: var(--accent-soft); }
+
+/* 달력 하트: 같은 하트 모양을 포인트 색으로 */
+.calendar .today span {
+  background: var(--accent);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 22'%3E%3Cpath d='M12 21.4l-1.5-1.3C5.4 15.4 2 12.3 2 8.5 2 5.4 4.4 3 7.5 3c1.7 0 3.4.8 4.5 2.1C13.1 3.8 14.8 3 16.5 3 19.6 3 22 5.4 22 8.5c0 3.8-3.4 6.9-8.5 11.5L12 21.4z'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 22'%3E%3Cpath d='M12 21.4l-1.5-1.3C5.4 15.4 2 12.3 2 8.5 2 5.4 4.4 3 7.5 3c1.7 0 3.4.8 4.5 2.1C13.1 3.8 14.8 3 16.5 3 19.6 3 22 5.4 22 8.5c0 3.8-3.4 6.9-8.5 11.5L12 21.4z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* 교통 안내 핵심어, 신랑·신부 부모님 이름 아래 '아들·딸' 표기 */
+.transport b { color: var(--accent); }
+.parents small { color: var(--accent); }
+
+/* 채운 버튼(RSVP), Thank you */
+.btn:not(.ghost):not(.kakao) { background: var(--accent); border-color: var(--accent); }
+.footer-mark { color: var(--accent); }
