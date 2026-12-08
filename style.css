@@ -251,3 +251,10 @@ footer p { font-size: 12px; color: var(--muted); margin-top: 10px; }
 /* 채운 버튼(RSVP), Thank you */
 .btn:not(.ghost):not(.kakao) { background: var(--accent); border-color: var(--accent); }
 .footer-mark { color: var(--accent); }
+
+/* ── 정보 문구를 고운바탕으로 (커버 날짜·장소, 인사말·혼주, 달력 위 날짜·장소, D-day 문구, 교통 안내 문구, 맺음말) ── */
+.cover-date, .cover-venue,
+.greeting, .parents p, .parents small, .parents b,
+.date-sub, #ddayText, footer p, .transport dd { font-family: var(--serif-ko); }
+.greeting { font-weight: 400; }
+.countdown .num { font-size: 28px; }
