@@ -42,6 +42,10 @@ window.WEDDING = {
 
   // 갤러리: images/gallery/ 사진 (썸네일은 images/gallery/thumb/ 에 같은 이름)
   gallery: [
+    // 작가 보정본 (2026-12-10)
+    "images/gallery/e1.jpg?v=20261210",
+    "images/gallery/e2.jpg?v=20261210",
+    "images/gallery/e3.jpg?v=20261210",
     "images/gallery/02.jpg?v=20261208",
     "images/gallery/05.jpg?v=20261208",
     "images/gallery/07.jpg?v=20261208",
