@@ -83,7 +83,7 @@ h2 {
 /* 인사말 */
 .greeting { white-space: pre-line; line-height: 2.2; color: #444; }
 .parents p { line-height: 2.6; }
-.parents small { font-size: 12px; color: var(--muted); margin: 0 6px 0 2px; }
+.parents small { font-size: 12px; color: var(--muted); margin: 0 6px 0 7px; }
 .parents b { font-weight: 500; font-size: 17px; letter-spacing: 0.08em; }
 
 /* 예식일 */
