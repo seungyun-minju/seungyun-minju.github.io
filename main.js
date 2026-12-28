@@ -57,9 +57,10 @@
 
   // 인사말·혼주
   $("greeting").textContent = W.greeting;
-  const parentLine = (p) => `${p.father} · ${p.mother}<small>의 ${p.order}</small><b>${p.name}</b>`;
+  const parentLine = (p) => `${p.father} · ${p.mother}<small>${p.order}</small><b>${p.name}</b>`;
   $("groomParents").innerHTML = parentLine(W.groom);
   $("brideParents").innerHTML = parentLine(W.bride);
+  if (W.notice) $("notice").textContent = W.notice; else $("notice").remove();
 
   // 달력
   $("dateBig").textContent = `${Y}. ${pad(M)}. ${pad(D)}`;
