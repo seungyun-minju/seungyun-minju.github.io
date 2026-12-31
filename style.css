@@ -55,23 +55,24 @@ h2 {
 .cover { position: relative; padding: 0; background: var(--paper); }
 .cover-top {
   position: absolute; top: 0; left: 0; right: 0; z-index: 1; pointer-events: none;
-  padding: 52px 24px 0; text-align: center;
+  padding: 48px 8px 0; text-align: center;
   color: #fff; text-shadow: 0 1px 10px rgba(0, 0, 0, 0.4);
 }
-.cover-top .eyebrow { color: #fff; }
+/* text-indent: 마지막 글자 뒤 자간만큼 왼쪽으로 쏠리는 것을 보정해 정확히 가운데로 */
+.cover-top .eyebrow { color: #fff; font-size: 15px; text-indent: 0.28em; }
 /* 흰 글씨가 잘 읽히도록 사진 위쪽만 살짝 어둡게 */
 .cover-slider::after {
   content: ""; position: absolute; top: 0; left: 0; right: 0; height: 45%; pointer-events: none;
   background: linear-gradient(rgba(0, 0, 0, 0.42), rgba(0, 0, 0, 0));
 }
 .cover-top h1 {
-  font: italic 400 min(42px, 11.2vw)/1.1 var(--serif-en); /* 좁은 폰에서도 한 줄 */
+  font: italic 400 min(56px, 13.2vw)/1.1 var(--serif-en); /* 좁은 폰에서도 한 줄 */
   letter-spacing: -0.01em;
   margin-top: 12px;
 }
 .cover-slider { position: relative; overflow: hidden; aspect-ratio: 3 / 4.2; max-width: 100%; background: var(--line); touch-action: pan-y; }
 .cover-track { display: flex; height: 100%; transition: transform .45s ease; }
-.cover-track img { flex: 0 0 100%; width: 100%; height: 100%; object-fit: cover; object-position: center 40%; display: block; }
+.cover-track img { flex: 0 0 100%; width: 100%; height: 100%; object-fit: cover; object-position: 100% 40%; /* 두 분이 가운데 오도록 사진을 살짝 왼쪽으로 */ display: block; }
 .cs-btn {
   position: absolute; top: 50%; transform: translateY(-50%);
   width: 40px; height: 40px; border: 0; border-radius: 50%;

@@ -55,6 +55,7 @@ window.WEDDING = {
     "images/gallery/w1.jpg?v=20261231",
     "images/gallery/w3.jpg?v=20261231",
     "images/gallery/w2.jpg?v=20261231",
+    "images/gallery/w9.jpg?v=20261231",
   ],
   coverImage: "images/cover.jpg?v=20261231",
   // 첫 화면 슬라이드 사진 (순서대로, 좌우 버튼·스와이프로 넘김)
