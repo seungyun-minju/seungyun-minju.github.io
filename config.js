@@ -47,14 +47,14 @@ window.WEDDING = {
   // 갤러리: images/gallery/ 사진 (썸네일은 images/gallery/thumb/ 에 같은 이름)
   gallery: [
     // 2026-12-31 교체
-    "images/gallery/w1.jpg?v=20261231",
-    "images/gallery/w2.jpg?v=20261231",
-    "images/gallery/w3.jpg?v=20261231",
-    "images/gallery/w4.jpg?v=20261231",
     "images/gallery/w5.jpg?v=20261231",
-    "images/gallery/w6.jpg?v=20261231",
     "images/gallery/w7.jpg?v=20261231",
+    "images/gallery/w6.jpg?v=20261231",
+    "images/gallery/w4.jpg?v=20261231",
     "images/gallery/w8.jpg?v=20261231",
+    "images/gallery/w1.jpg?v=20261231",
+    "images/gallery/w3.jpg?v=20261231",
+    "images/gallery/w2.jpg?v=20261231",
   ],
   coverImage: "images/cover.jpg?v=20261231",
   // 첫 화면 슬라이드 사진 (순서대로, 좌우 버튼·스와이프로 넘김)
